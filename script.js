@@ -4,12 +4,12 @@ require([
   "esri/layers/CSVLayer",
   "esri/symbols/SimpleMarkerSymbol",
   "esri/renderers/SimpleRenderer"
-], (Map, MapView, CSVLayer, SimpleMarkerSymbol, SimpleRenderer) => {
+], function(Map, MapView, CSVLayer, SimpleMarkerSymbol, SimpleRenderer) {
 
-  const url = "https://raw.githubusercontent.com/orhuna/WebGIS_SLU_M1/main/Module%202/stl_crime_wgs_84.csv";
+  var url = "https://raw.githubusercontent.com/orhuna/WebGIS_SLU_M1/main/Module%202/stl_crime_wgs_84.csv";
 
   // Make CSVLayer with provided URL
-  const csvLayer = new CSVLayer({
+  var csvLayer = new CSVLayer({
     url: url,
     title: "St. Louis Crime",
     // Renderer to change symbol color
@@ -25,13 +25,13 @@ require([
     })
   });
 
-  const map = new Map({
+  var map = new Map({
     basemap: "streets"
   });
 
   map.add(csvLayer);
 
-  const view = new MapView({
+  var view = new MapView({
     container: "viewDiv",
     map: map,
     center: [-90.2, 38.6], 
